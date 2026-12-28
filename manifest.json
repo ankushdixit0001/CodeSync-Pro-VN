@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "key": "MD8BIjANCgYJKj9IPz8NCgEBAQUAAz8BDwAwPwENCgI/AQEAP3BXPz8uAj83P1w/Pw55Sz8/P0E/Pz8/Qz8/EHEEPxELOD8/Pz8/P34/Jyk/Pwc/XCs/Pxl2Az9FJzRDPz8/Pz8/ET8yPz8/Pz8dP1YCPz8/Pz8/Pyc/Wm8/Agc/Dz8hPz8/IGMDP2U/bT8/WCA/Pz8/HT9UP2Y/VT8/aT9cOz8/Pw0KBDA/P38/P0Y/Nz8/PwEnPz8/PxonDQo4Hz8/QD8/BVw3CSpDP30/dj9UZz8/P0QgNj8/PGs/QT8/Pz8valY/bhVKWzs/Xz8/PwU/GT8/Py8kewI/Pz9ncT8kPz8/Sz9LPQM/MD8/Pz9XZ0Y/Pz9IP1QVaj8ZPz8/IBByW0A/AgMBAAENCg==",
   "name": "CodeSync Pro",
-  "version": "6.0.0",
+  "version": "6.0.2",
   "description": "Auto-sync and bulk-import LeetCode, GeeksforGeeks, Codeforces, CodeChef, HackerRank and CSES solutions to GitHub.",
   "minimum_chrome_version": "116",
   "icons": {
