@@ -1,0 +1,173 @@
+{
+  "manifest_version": 3,
+  "key": "MD8BIjANCgYJKj9IPz8NCgEBAQUAAz8BDwAwPwENCgI/AQEAP3BXPz8uAj83P1w/Pw55Sz8/P0E/Pz8/Qz8/EHEEPxELOD8/Pz8/P34/Jyk/Pwc/XCs/Pxl2Az9FJzRDPz8/Pz8/ET8yPz8/Pz8dP1YCPz8/Pz8/Pyc/Wm8/Agc/Dz8hPz8/IGMDP2U/bT8/WCA/Pz8/HT9UP2Y/VT8/aT9cOz8/Pw0KBDA/P38/P0Y/Nz8/PwEnPz8/PxonDQo4Hz8/QD8/BVw3CSpDP30/dj9UZz8/P0QgNj8/PGs/QT8/Pz8valY/bhVKWzs/Xz8/PwU/GT8/Py8kewI/Pz9ncT8kPz8/Sz9LPQM/MD8/Pz9XZ0Y/Pz9IP1QVaj8ZPz8/IBByW0A/AgMBAAENCg==",
+  "name": "CodeSync Pro",
+  "version": "6.0.0",
+  "description": "Auto-sync and bulk-import LeetCode, GeeksforGeeks, Codeforces, CodeChef, HackerRank and CSES solutions to GitHub.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "CodeSync Pro",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "dashboard/dashboard.html",
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "alarms",
+    "identity",
+    "scripting",
+    "cookies",
+    "notifications",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "https://leetcode.com/*",
+    "https://*.geeksforgeeks.org/*",
+    "https://codeforces.com/*",
+    "https://*.codeforces.com/*",
+    "https://codechef.com/*",
+    "https://*.codechef.com/*",
+    "https://www.hackerrank.com/*",
+    "https://cses.fi/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://leetcode.com/*",
+        "https://*.geeksforgeeks.org/*",
+        "https://www.codechef.com/*",
+        "https://*.codechef.com/*",
+        "https://www.hackerrank.com/*"
+      ],
+      "js": [
+        "inject/network_interceptor.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://leetcode.com/*",
+        "https://*.geeksforgeeks.org/*",
+        "https://codeforces.com/*",
+        "https://*.codeforces.com/*",
+        "https://www.codechef.com/*",
+        "https://*.codechef.com/*",
+        "https://www.hackerrank.com/*",
+        "https://cses.fi/problemset/*"
+      ],
+      "js": [
+        "content/shared_witness.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://leetcode.com/*"
+      ],
+      "js": [
+        "content/leetcode.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://*.geeksforgeeks.org/*"
+      ],
+      "js": [
+        "content/gfg.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://codeforces.com/*",
+        "https://*.codeforces.com/*"
+      ],
+      "js": [
+        "content/codeforces.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.codechef.com/*",
+        "https://*.codechef.com/*"
+      ],
+      "js": [
+        "content/codechef.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.hackerrank.com/*"
+      ],
+      "js": [
+        "content/hackerrank.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://cses.fi/problemset/*"
+      ],
+      "js": [
+        "content/cses.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://codeforces.com/problemset/problem/*",
+        "https://codeforces.com/contest/*/problem/*",
+        "https://codeforces.com/gym/*/problem/*",
+        "https://codeforces.com/group/*/contest/*/problem/*",
+        "https://codeforces.com/problemset/submit*",
+        "https://codeforces.com/contest/*/submit*",
+        "https://codeforces.com/gym/*/submit*",
+        "https://codeforces.com/group/*/contest/*/submit*",
+        "https://*.codeforces.com/problemset/problem/*",
+        "https://*.codeforces.com/contest/*/problem/*",
+        "https://*.codeforces.com/gym/*/problem/*",
+        "https://*.codeforces.com/group/*/contest/*/problem/*",
+        "https://*.codeforces.com/problemset/submit*",
+        "https://*.codeforces.com/contest/*/submit*",
+        "https://*.codeforces.com/gym/*/submit*",
+        "https://*.codeforces.com/group/*/contest/*/submit*"
+      ],
+      "js": [
+        "vendor/codemirror.js",
+        "content/codeforces_editor.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "gfg-scout.js"
+      ],
+      "matches": [
+        "https://*.geeksforgeeks.org/*"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'"
+  }
+}

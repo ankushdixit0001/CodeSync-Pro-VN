@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><title>CodeSync Pro</title>
+  <script src="../ui/theme.js"></script>
+  <link rel="stylesheet" href="../ui/base.css"><link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="row"><img class="brand" src="../icons/icon128.png" alt=""><span class="grow"><b>CODESYNC PRO</b> <span class="muted" id="version"></span></span><button class="iconbtn" id="theme" type="button"></button></header>
+  <main>
+    <button class="btn block outline" id="update" type="button" hidden></button>
+    <div class="acct" id="acct"></div>
+    <div class="counts" id="counts"></div>
+    <div id="job" hidden></div>
+    <button class="btn primary block" id="run" type="button" data-i="upload"><span id="runText"></span></button>
+    <div class="two"><button class="btn" id="fetch" type="button" data-i="sync">Fetch GitHub</button><button class="btn" id="full" type="button" data-i="home">Full Dashboard</button></div>
+    <button class="btn block" id="settings" type="button" data-i="gear">Settings</button>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

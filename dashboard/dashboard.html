@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CodeSync Pro</title>
+  <link rel="icon" href="../icons/icon128.png">
+  <script src="../ui/theme.js"></script>
+  <link rel="stylesheet" href="../ui/base.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo-link" href="#dashboard"><img class="brand" src="../icons/icon128.png" alt=""><span><b>CODESYNC PRO</b><small id="version"></small></span></a>
+    <nav aria-label="Sections">
+      <span class="slider" aria-hidden="true"></span>
+      <a href="#dashboard" data-i="home">Dashboard</a>
+      <a href="#platforms" data-i="link" aria-label="Connected Platforms"><span class="full">Connected Platforms</span><span class="short">Platforms</span></a>
+      <a href="#importer" data-i="upload" aria-label="Importer Hub"><span class="full">Importer Hub</span><span class="short">Importer</span><span class="count" id="jobCount" hidden></span></a>
+      <a href="#logs" data-i="file" aria-label="Sync Logs"><span class="full">Sync Logs</span><span class="short">Logs</span></a>
+      <a href="#sheets" data-i="list">Sheets</a>
+      <a href="#premium" data-i="star">Premium</a>
+      <a href="#settings" data-i="gear">Settings<span class="alert" id="setupDot" hidden></span></a>
+    </nav>
+    <div class="right">
+      <span class="pill" id="auto"></span>
+      <button class="tool" id="themeBtn" type="button"></button>
+      <button class="btn primary small" id="syncNow" type="button" data-i="sync"><span id="syncText">Sync Now</span><span class="count" id="queueCount" hidden></span></button>
+      <button class="me" id="me" type="button" popovertarget="menu" aria-label="Account menu"></button>
+    </div>
+    <div class="jobline" id="jobline" hidden><i></i></div>
+  </header>
+  <div class="menu" id="menu" popover>
+    <div class="row"><span id="menuAvatar"></span><div class="grow"><b id="menuName"></b><small id="menuRepo"></small></div></div>
+    <p class="menustat" id="menuStat"></p>
+    <label>Auto-push accepted submissions<input class="sw" type="checkbox" id="menuAuto"></label>
+    <a id="menuView" target="_blank" rel="noreferrer" data-i="repo">View repository</a>
+    <a href="#settings" data-i="gear" id="menuSettings">Account &amp; settings</a>
+    <button type="button" id="menuOut" class="bad">Sign out</button>
+  </div>
+
+  <div id="notices"></div>
+  <main>
+    <section id="tab-login" hidden><div id="gate"></div></section>
+
+    <section id="tab-dashboard" hidden>
+      <div class="card hero" id="hero"></div>
+      <div class="dash">
+        <div class="stack">
+          <div class="card" id="breakdown"></div>
+          <div class="card"><h2>Platform Connection Status</h2><div id="status"></div></div>
+        </div>
+        <div class="stack">
+          <div class="card"><div class="row between barhead"><h2>Platform Sync Progress</h2><div class="row"><p class="muted" id="scanNote"></p><button class="btn small" id="scanAll" type="button">Scan now</button></div></div><div id="bars"></div></div>
+          <div class="card">
+            <div class="row between"><h2 id="heatTitle"></h2>
+              <div class="seg small" role="group" aria-label="Heatmap range"><button type="button" data-days="182">182 days</button><button type="button" data-days="365">365 days</button></div></div>
+            <p class="sub" id="heatSub"></p><div id="heat"></div>
+          </div>
+          <div class="card"><div class="row between"><h2>Recent Sync Log</h2><a href="#logs">View all</a></div><div id="recent"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-platforms" hidden>
+      <div class="head"><div><h1>Connected Platforms</h1><p class="sub">Manage authentication, automated code pushing, and README generation across all 6 coding platforms.</p></div>
+        <div class="row"><button class="btn" id="testAll" type="button">Test All Connections</button><button class="btn outline" id="addCustom" type="button">Add Custom Platform</button></div></div>
+      <div class="grid3" id="cards"></div>
+    </section>
+
+    <section id="tab-importer" hidden>
+      <div class="head"><div><h1>Importer Hub</h1><p class="sub">Bring the solutions you wrote before CodeSync Pro into your repository.</p></div>
+        <div class="row"><button class="btn" id="selectAll" type="button"></button><button class="btn primary" id="runAll" type="button">Run Unified Batch Import</button></div></div>
+      <p class="planline" id="importPlan"></p>
+      <div class="grid2">
+        <div class="stack">
+          <div class="card" id="gfgCard"></div>
+          <div class="card" id="historyCard"></div>
+        </div>
+        <div class="card"><h2>Unified Import Queue &amp; Terminal</h2>
+          <div class="queue" id="queue"></div>
+          <div class="term"><div class="row between"><span class="row" data-i="terminal">Live Terminal</span>
+            <span class="row"><button class="link" id="clearTerm" type="button">Clear</button><button class="iconbtn" id="copyTerm" type="button" aria-label="Copy terminal output" title="Copy" data-i="copy"></button></span></div>
+            <div id="term" tabindex="0" role="log" aria-label="Import log"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-logs" hidden>
+      <div class="head"><div><h1>Sync Logs &amp; History</h1><p class="sub" id="logsSub"></p></div>
+        <div class="row wrap"><label class="search" data-i="search"><input id="q" type="search" placeholder="Search name, ID, or SHA…" aria-label="Search logs"></label>
+          <button class="btn" id="exportLogs" type="button">Export JSON</button>
+          <label class="btn select" data-i="filter"><select id="filter" aria-label="Filter logs"></select></label>
+          <button class="btn danger" id="clearLogs" type="button">Clear</button></div></div>
+      <div class="card queued updates" id="updates" hidden></div>
+      <div class="card queued" id="queued" hidden></div>
+      <div class="row wrap chips" id="chips"></div>
+      <div class="card flush"><div class="scroll"><table id="logTable"></table></div><div class="row between foot" id="pager"></div></div>
+      <div class="grid3 tele">
+        <div class="card"><h2>Files by Platform</h2><div id="byPlatform"></div></div>
+        <div class="card"><h2>Files by Extension</h2><div id="byExt"></div></div>
+        <div class="card"><h2>Recent Commits</h2><div id="commits"></div></div>
+      </div>
+    </section>
+
+    <section id="tab-sheets" hidden>
+      <div class="head"><div><h1>Practice Sheets</h1><p class="sub">Problems already in your repository are ticked automatically. Tick the rest by hand, star what you want to revise.</p></div></div>
+      <div id="sheetLock"></div>
+      <div id="sheetMain">
+      <div class="sheets" id="sheetCards"></div>
+      <div class="card" id="sheetHead"></div>
+      <div class="row wrap tools">
+        <label class="search grow" data-i="search"><input id="sheetQ" type="search" placeholder="Search problem or topic…" aria-label="Search this sheet"></label>
+        <div class="seg small" id="sheetStatus" role="group" aria-label="Status"></div>
+        <select id="sheetDiff" class="plain" aria-label="Difficulty"></select>
+      </div>
+      <div id="sheetBody"></div>
+      <p class="muted hint" id="sheetNote"></p>
+      </div>
+    </section>
+
+    <section id="tab-premium" hidden>
+      <div class="head"><div><h1>Premium</h1><p class="sub">Your plan, today's usage and payment.</p></div></div>
+      <div class="stack" id="premium"></div>
+    </section>
+
+    <section id="tab-settings" hidden>
+      <form id="form" autocomplete="off">
+      <div class="head"><div><h1>Settings</h1><p class="sub">Your account, repository, platform handles and sync preferences.</p></div>
+        <div class="row"><span class="pill amber" id="dirty" hidden>Unsaved changes</span><button class="btn primary" type="submit" id="save">Save Preferences</button></div></div>
+      <div class="grid2">
+        <div class="stack">
+          <div class="card fields" id="account"></div>
+          <div class="card" id="devices"></div>
+          <div class="card fields"><h2>Platform Handles &amp; Authentication</h2>
+            <label for="h-leetcode">LeetCode Username</label><input id="h-leetcode" spellcheck="false">
+            <label for="h-codeforces">Codeforces Handle</label><input id="h-codeforces" spellcheck="false">
+            <label for="h-gfg">GeeksforGeeks Handle</label><input id="h-gfg" spellcheck="false">
+            <label for="h-codechef">CodeChef Username</label><input id="h-codechef" spellcheck="false">
+            <label for="h-hackerrank">HackerRank Username</label><input id="h-hackerrank" spellcheck="false">
+            <label for="h-cses">CSES Username</label><input id="h-cses" spellcheck="false">
+            <p class="muted full hint">Codeforces, GeeksforGeeks and CodeChef need a handle. Source code is read through your signed-in browser session on every site; no site password is asked for or stored.</p>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="card"><h2>Appearance &amp; Theme</h2><p class="lab">Appearance Theme</p>
+            <div class="seg" role="group" aria-label="Theme"><button type="button" data-theme-set="light" data-i="sun">Light Theme</button><button type="button" data-theme-set="dark" data-i="moon">Dark Theme</button></div>
+            <p class="muted hint">Applies to the dashboard and the popup.</p></div>
+          <div class="card rules"><h2>Automation &amp; Synchronization Rules</h2>
+            <label>Auto-push accepted submissions<input class="sw" type="checkbox" id="r-autoPush"></label>
+            <label>Auto-update repository README.md stats<input class="sw" type="checkbox" id="r-autoReadme"></label>
+            <label><span>Update when I solve a problem again<small>Off: a different solution waits in Sync Logs until you approve it.</small></span><input class="sw" type="checkbox" id="r-updateSolved"></label>
+            <label><span>Skip failed / partial test cases<small>Always on: only accepted submissions are ever captured.</small></span><input class="sw" type="checkbox" checked disabled></label>
+            <label><span>Time &amp; Space complexity extraction<small>Read from your code comments or GFG's expected values, never guessed.</small></span><input class="sw" type="checkbox" id="r-complexity"></label>
+            <label><span>Daily streak reminder<small><input type="time" id="rem-time" aria-label="Reminder time" required></small></span><input class="sw" type="checkbox" id="rem-enabled"></label>
+          </div>
+          <div class="card"><h2>Repository Maintenance</h2>
+            <p class="sub hint">Recount the repository and rewrite its README summary, or clear streaks, <code>stats.json</code> and local logs. Solution files are never deleted.</p>
+            <div class="row wrap"><button class="btn" id="rebuild" type="button">Rebuild README</button><button class="btn" id="checkUpdate" type="button">Check for Updates</button><button class="btn danger" id="reset" type="button">Reset Stats</button></div></div>
+        </div>
+      </div>
+      </form>
+    </section>
+  </main>
+  <footer id="footer">
+    <div class="fcols">
+      <div class="fabout">
+        <div class="row"><img class="brand" src="../icons/icon128.png" alt=""><b>CodeSync Pro</b></div>
+        <p>Solve it once. It lands on GitHub by itself.</p>
+        <a class="btn small star-btn" href="https://github.com/ankushdixit0001/CodeSync-Pro" target="_blank" rel="noreferrer" data-i="star">Star on GitHub</a>
+      </div>
+      <div><h3>Project</h3>
+        <a href="#premium">Plans</a>
+        <a id="privacy" target="_blank" rel="noreferrer">Privacy</a>
+        <button class="link" id="footUpdate" type="button">Check for updates</button>
+      </div>
+      <div><h3>Support</h3>
+        <a id="mailBug" href="mailto:ankushdixit29@gmail.com?subject=CodeSync%20Pro%3A%20Bug%20report&body=Platform%3A%0AWhat%20happened%3A%0AWhat%20you%20expected%3A%0AError%20in%20Sync%20Logs%3A%0AExtension%20version%3A%20">Report a bug</a>
+        <a id="mailFeature" href="mailto:ankushdixit29@gmail.com?subject=CodeSync%20Pro%3A%20Feature%20request&body=Feature%3A%0AWhy%20it%20would%20help%3A%0A">Request a feature</a>
+        <a href="https://github.com/ankushdixit0001/CodeSync-Pro/issues" target="_blank" rel="noreferrer">GitHub Issues</a>
+      </div>
+      <div><h3>Connect</h3>
+        <p>@ankushdixit0001</p>
+        <div class="social">
+          <a class="s-github" href="https://github.com/ankushdixit0001" target="_blank" rel="noreferrer" title="GitHub: @ankushdixit0001"><img src="../icons/social/github.svg" alt="GitHub"></a>
+      <a class="s-linkedin" href="https://www.linkedin.com/in/ankushdixit0001" target="_blank" rel="noreferrer" title="LinkedIn: @ankushdixit0001"><img src="../icons/social/linkedin.svg" alt="LinkedIn"></a>
+      <a class="s-instagram" href="https://www.instagram.com/ankushdixit0001/" target="_blank" rel="noreferrer" title="Instagram: @ankushdixit0001"><img src="../icons/social/instagram.svg" alt="Instagram"></a>
+      <a class="s-x" href="https://x.com/ankushdixit0001" target="_blank" rel="noreferrer" title="X: @ankushdixit0001"><img src="../icons/social/x.svg" alt="X"></a>
+        </div>
+      </div>
+    </div>
+    <div class="fbot"><div>
+      <a class="live" id="live" href="#logs"></a>
+      <span><span id="footVersion"></span> · © 2026 Ankush Dixit</span>
+    </div></div>
+  </footer>
+
+  <dialog id="manual" aria-labelledby="manualTitle">
+    <form class="fields" id="manualForm">
+      <h2 id="manualTitle">Push from a custom platform</h2>
+      <p class="sub full">For AtCoder, SPOJ, offline practice or any site without an adapter. The solution is committed to your repository.</p>
+      <label for="m-platform">Platform</label><input id="m-platform" required maxlength="40" placeholder="AtCoder">
+      <label for="m-title">Problem title</label><input id="m-title" required maxlength="120">
+      <label for="m-url">Problem URL (optional)</label><input id="m-url" type="url">
+      <label for="m-difficulty">Difficulty</label><select id="m-difficulty"><option>Unrated</option><option>Easy</option><option>Medium</option><option>Hard</option></select>
+      <label for="m-language">Language</label><select id="m-language"><option>C++</option><option>C</option><option>Python</option><option>Java</option><option>JavaScript</option><option>TypeScript</option><option>C#</option><option>Go</option><option>Rust</option><option>Kotlin</option><option>Swift</option><option>SQL</option></select>
+      <label for="m-description">Notes (optional)</label><textarea id="m-description" rows="3"></textarea>
+      <label for="m-code">Code</label><textarea id="m-code" rows="9" required spellcheck="false"></textarea>
+      <div class="full row end"><button class="btn" type="button" id="manualClose">Cancel</button><button class="btn primary" type="submit" id="manualPush">Push to GitHub</button></div>
+    </form>
+  </dialog>
+  <dialog id="card" class="carddlg" aria-labelledby="cardTitle">
+    <div class="row between"><h2 id="cardTitle">Profile card</h2><div class="seg small" role="group" aria-label="Card theme"><button type="button" data-card-theme="dark">Dark</button><button type="button" data-card-theme="light">Light</button></div></div>
+    <img id="cardImg" alt="Preview of your profile card" width="1200" height="630">
+    <div class="row wrap"><button class="btn primary" id="cardPng" type="button" data-i="download">Download PNG</button><button class="btn" id="cardCopy" type="button" data-i="copy">Copy Image</button></div>
+    <label class="row between pub"><span><b>Keep a live card on GitHub</b><small>Saves <code>codesync-card.svg</code> in your repository and refreshes it with every push.</small></span><input class="sw" type="checkbox" id="cardPublish"></label>
+    <div id="cardMd" hidden><p class="sub hint" id="cardHint"></p><div class="row"><input id="cardCode" readonly aria-label="Markdown for your profile README"><button class="btn" id="cardMdCopy" type="button">Copy</button></div></div>
+    <div class="row end"><button class="btn" id="cardClose" type="button">Close</button></div>
+  </dialog>
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>
