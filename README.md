@@ -8,7 +8,7 @@
 
 A Chrome extension that saves your accepted solutions from six coding platforms to your own GitHub repository.
 
-[![Version](https://img.shields.io/badge/version-6.0.2-4f46e5?style=for-the-badge)](https://codesync-pro-bzog.onrender.com/download)
+[![Version](https://img.shields.io/badge/version-6.0.6-4f46e5?style=for-the-badge)](https://codesync-pro-bzog.onrender.com/download)
 [![Manifest V3](https://img.shields.io/badge/manifest-v3-10b981?style=for-the-badge&logo=googlechrome&logoColor=white)](manifest.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-f59e0b?style=for-the-badge)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/ankushdixit0001/CodeSync-Pro-VN?style=for-the-badge&color=8b5cf6)](https://github.com/ankushdixit0001/CodeSync-Pro-VN/stargazers)
