@@ -8,14 +8,25 @@
 
 A Chrome extension that saves your accepted solutions from six coding platforms to your own GitHub repository.
 
-[![Version](https://img.shields.io/badge/version-6.0.6-4f46e5?style=for-the-badge)](https://codesync-pro-bzog.onrender.com/download)
+[![Version](https://img.shields.io/badge/version-6.1.1-4f46e5?style=for-the-badge)](https://codesync-pro-bzog.onrender.com/download)
 [![Manifest V3](https://img.shields.io/badge/manifest-v3-10b981?style=for-the-badge&logo=googlechrome&logoColor=white)](manifest.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-f59e0b?style=for-the-badge)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/ankushdixit0001/CodeSync-Pro-VN?style=for-the-badge&color=8b5cf6)](https://github.com/ankushdixit0001/CodeSync-Pro-VN/stargazers)
 
 ### [⬇️ Download the latest ZIP](https://codesync-pro-bzog.onrender.com/download)
 
-[Features](#-features) · [Plans](#-plans) · [Install](#-install) · [Update](#-update) · [How it works](#-how-it-works) · [Privacy](#-privacy-and-permissions)
+[Features](#-features) · [Screenshots](#-screenshots) · [Plans](#-plans) · [Install](#-install) · [Update](#-update) · [How it works](#️-how-it-works) · [Privacy](#-privacy-and-permissions)
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/dashboard-dark.png">
+  <img src="docs/images/dashboard-light.png" alt="CodeSync Pro dashboard: solved breakdown, platform progress and a 365-day consistency heatmap" width="900">
+</picture>
+
+<br>
+
+<sub>Screenshots use demo data. A soft, layered “glass” interface in light and dark.</sub>
 
 </div>
 
@@ -34,14 +45,32 @@ A Chrome extension that saves your accepted solutions from six coding platforms 
 | Feature | What it does |
 | :--- | :--- |
 | ⚡ **Auto-sync** | An accepted submission is committed with its code, problem statement and tags. If something fails, it is saved and sent again. |
-| 📥 **History import** | Brings solutions you wrote earlier into your repository, without duplicates. |
-| 📚 **Practice sheets** | Striver A2Z, GFG 160 Days, Love Babbar 450, DSA 185, Codeforces 90 Days and HackerRank Roadmap. Solved problems are ticked from your repository. |
-| 📊 **Dashboard** | Solved counts, streak, commit heatmap, LeetCode rank and progress on each platform. |
+| 📥 **History import** | Brings solutions you wrote earlier into your repository, without duplicates. Pause and resume any time. |
+| 📚 **Practice sheets** | DSA A2Z, GFG 160 Days, GFG 450, DSA 185, Codeforces 90 Days and HackerRank Roadmap, each with article and video links. Solved problems are ticked from your repository; ticks and stars are saved on every device. |
+| 📊 **Dashboard** | Solved breakdown, streak, 365-day commit heatmap, LeetCode rank, language stats and progress on each platform. |
+| 🏆 **Leaderboard** | See where you rank against other public users — all-time, this month and this week. Your stats stay private until you switch it on. |
+| 🎁 **Referrals** | Share your code; when a friend joins, you both get Premium days. Set your own custom code. |
+| 🏷️ **Promo codes** | Redeem a code for Premium — handy for giveaways and festive drops. |
+| 🔥 **Streak revive** | Missed a few days? Premium members can win the streak back by solving as many problems as the days missed. |
+| 📝 **README stats** | Your solutions repository gets a summary with totals, streak and badges that updates itself. Anything you wrote there stays. |
 | ♻️ **Better solutions** | Solve a problem again with different code and choose whether to replace the old one. |
 | ⌨️ **Codeforces editor** | Write on the problem page; your code is attached to Codeforces' own Submit box. |
-| 🪪 **Profile card** | A shareable image of your stats, or a live card for your GitHub profile. |
+| 🪪 **Profile card** | A shareable image of your stats, or a live card for your GitHub profile README. |
 | 💻 **Two devices** | One account works on two computers. |
-| 🌗 **Light and dark themes** | Shared by the dashboard and the popup. |
+| 🌗 **Layered glass UI** | A soft, frosted interface shared by the dashboard and the popup, in light and dark. |
+
+## 📸 Screenshots
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="docs/images/sheets.png" alt="Practice sheets"><br><b>Practice sheets</b></td>
+    <td width="50%" align="center"><img src="docs/images/leaderboard.png" alt="Leaderboard"><br><b>Leaderboard</b></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="docs/images/premium.png" alt="Premium, referrals and promo codes"><br><b>Premium &amp; referrals</b></td>
+    <td width="50%" align="center"><img src="docs/images/dashboard-dark.png" alt="Dashboard in dark theme"><br><b>Dark theme</b></td>
+  </tr>
+</table>
 
 ## 💎 Plans
 
@@ -50,9 +79,10 @@ A Chrome extension that saves your accepted solutions from six coding platforms 
 | LeetCode and GeeksforGeeks sync | Unlimited | Unlimited |
 | Codeforces, CodeChef, HackerRank, CSES sync | 2 a day on each | Unlimited |
 | History import | Latest 10 LeetCode solutions, once | Full history, all 6 platforms |
-| Practice sheets | Not included | All 6 sheets |
+| Practice sheets | Not included | All 6 sheets, saved on every device |
+| Leaderboard | View only | Full access + streak revive |
 
-A submission over the daily limit is not lost. It waits in **Sync Logs** until you push it on another day or upgrade. The current price is shown in the extension's **Premium** tab; payment is by UPI and is checked by hand, so it can take some hours to activate.
+A submission over the daily limit is not lost. It waits in **Sync Logs** until you push it on another day or upgrade. The current price is shown in the extension's **Premium** tab; payment is by UPI and is checked by hand, so it can take some hours to activate. A **referral or promo code** can unlock or extend Premium straight away.
 
 ## 🚀 Install
 
@@ -63,7 +93,7 @@ A submission over the daily limit is not lost. It waits in **Sync Logs** until y
 5. In **Settings**, press **Connect GitHub**, allow one repository, and choose it from the list.
 6. Solve a problem. The accepted solution appears in your repository.
 
-Needs Chrome 116 or newer. The server can take about a minute to answer the first request after a quiet period.
+Needs Chrome 116 or newer. The server can take about a minute to answer the first request after a quiet period — the dashboard wakes it as soon as you open it.
 
 ## 🔄 Update
 
@@ -101,7 +131,7 @@ CP-Solutions/
 └── README.md
 ```
 
-This repository holds the extension. The server that does the login, limits and GitHub commits is a separate, private project, so the extension needs it to work.
+This repository holds the extension. The server that does the login, limits, leaderboard and GitHub commits is a separate, private project, so the extension needs it to work.
 
 <details>
 <summary><b>Project structure</b></summary>
@@ -113,6 +143,7 @@ This repository holds the extension. The server that does the login, limits and 
 | `background.js` | Service worker: messages and alarms |
 | `adapters/`, `content/`, `inject/`, `gfg-scout.js` | Capture of accepted submissions |
 | `importers/` | Reading past solutions from each platform |
+| `ranks/` | Rank badge assets |
 | `lib/` | Server connection, waiting submissions, settings, updates |
 | `dashboard/`, `popup/`, `ui/` | Interface |
 | `vendor/` | [CodeMirror](https://codemirror.net) editor (MIT) |
@@ -124,7 +155,7 @@ This repository holds the extension. The server that does the login, limits and 
 - Your code passes through the CodeSync Pro server, which commits it to your GitHub and then deletes it.
 - Passwords and cookies of coding sites are never sent to the server.
 - GitHub access is limited to the repositories you select, and you can remove it on GitHub at any time.
-- There is no analytics and no advertising.
+- Your name appears on the leaderboard only if you turn it on. There is no analytics and no advertising.
 
 Read the full [privacy notice](https://codesync-pro-bzog.onrender.com/privacy).
 
